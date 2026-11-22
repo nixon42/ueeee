@@ -262,6 +262,44 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
     }
   };
 
+  // Navigasi terpadu pada mode mobile landscape (disatukan ke bar atas agar menghemat tinggi layar)
+  const mobileSlideNavigation = (
+    <div className="hidden short:flex items-center gap-1 bg-slate-100/90 border border-slate-200/90 rounded-lg px-1 py-0.5 shadow-2xs">
+      <button
+        type="button"
+        onClick={handlePrevSlide}
+        disabled={currentSlide === 1}
+        className="p-1 rounded-md bg-white hover:bg-slate-200 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition shadow-2xs"
+        title="Slide Sebelumnya"
+      >
+        <ChevronLeft size={13} />
+      </button>
+
+      <span className="text-[11px] font-black text-slate-700 px-1 whitespace-nowrap">
+        {currentSlide} / {totalSlides}
+      </span>
+
+      <button
+        type="button"
+        onClick={handleNextSlide}
+        className={`px-2 py-0.5 rounded-md ${themeTokens.btnPrimary} font-extrabold text-[11px] flex items-center gap-1 shadow-2xs cursor-pointer transition`}
+        title={currentSlide === totalSlides ? 'Tutup Misi & Rayakan' : 'Slide Berikutnya'}
+      >
+        {currentSlide === totalSlides ? (
+          <>
+            <CheckCircle2 size={12} />
+            <span>Selesai</span>
+          </>
+        ) : (
+          <>
+            <span>Lanjut</span>
+            <ChevronRight size={12} />
+          </>
+        )}
+      </button>
+    </div>
+  );
+
   return (
     <GameStageShell
       isOpen={isOpen}
@@ -274,7 +312,8 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
       onToggleSound={() => setSoundOn(sound.toggleSound())}
       onReset={handleResetDeck}
       resetTooltip="Mulai Ulang dari Slide 1"
-      contentClassName="flex-1 min-h-0 p-2 sm:p-4 short:p-1 flex flex-col justify-between overflow-hidden relative"
+      centerControls={mobileSlideNavigation}
+      contentClassName="flex-1 min-h-0 p-2 sm:p-4 short:p-1 short:pb-1 flex flex-col justify-between overflow-hidden relative"
     >
       {/* ARENA SLIDE PRESENTASI DINAMIS: SINGLE UNIFIED CANVAS WITH SPECIALIZED ART (STRICT NO-SCROLL NO-OVERFLOW) */}
       <div
@@ -300,8 +339,8 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
         </div>
       </div>
 
-      {/* FOOTER BAR NAVIGASI SLIDE PRESENTASI */}
-      <div className="w-full flex items-center justify-between pt-2 sm:pt-4 short:pt-1 short:pb-0.5 border-t border-slate-200/80 px-1 sm:px-2 shrink-0">
+      {/* FOOTER BAR NAVIGASI SLIDE PRESENTASI (Hanya tampil pada desktop/layar tinggi; disatukan ke bar atas pada mobile landscape) */}
+      <div className="w-full short:hidden flex items-center justify-between pt-2 sm:pt-4 border-t border-slate-200/80 px-1 sm:px-2 shrink-0">
         {/* Tombol Slide Sebelumnya */}
         <button
           type="button"

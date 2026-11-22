@@ -16,6 +16,7 @@ export interface GameStageShellProps {
   onReset?: () => void;
   resetTooltip?: string;
   extraControls?: React.ReactNode;
+  centerControls?: React.ReactNode;
   contentClassName?: string;
   children: React.ReactNode;
 }
@@ -75,6 +76,7 @@ export const GameStageShell: React.FC<GameStageShellProps> = ({
   onReset,
   resetTooltip = 'Mulai Ulang Permainan',
   extraControls,
+  centerControls,
   contentClassName = 'flex-1 min-h-0 overflow-hidden flex flex-col',
   children,
 }) => {
@@ -147,7 +149,7 @@ export const GameStageShell: React.FC<GameStageShellProps> = ({
               {icon}
             </div>
             <div className="min-w-0">
-              <h3 className="font-extrabold text-xs sm:text-base md:text-lg short:text-xs text-slate-800 truncate leading-snug">
+              <h3 className="font-extrabold text-xs sm:text-base md:text-lg short:text-xs text-slate-800 truncate leading-snug short:max-w-[130px]">
                 {title}
               </h3>
               {subtitle && (
@@ -159,8 +161,15 @@ export const GameStageShell: React.FC<GameStageShellProps> = ({
           </div>
         </div>
 
+        {/* Sisi Tengah: Kontrol Navigasi (Aktif pada mode mobile landscape) */}
+        {centerControls && (
+          <div className="flex items-center justify-center shrink-0 mx-1">
+            {centerControls}
+          </div>
+        )}
+
         {/* Sisi Kanan: Kontrol Khusus Game + Layar Penuh Proyektor + Audio + Tutup */}
-        <div className="flex items-center gap-1.5 sm:gap-3 short:gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 short:gap-1 shrink-0">
           {extraControls}
 
           {/* Fullscreen Toggle (HTML5 Fullscreen API with Force Landscape) */}
