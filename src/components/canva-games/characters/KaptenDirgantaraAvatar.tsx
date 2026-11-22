@@ -15,10 +15,10 @@ export interface KaptenDirgantaraAvatarProps {
 const SIZE_MAP = {
   sm: { width: 72, height: 90, avatarBox: 'w-16 h-20' },
   md: { width: 110, height: 135, avatarBox: 'w-24 h-32' },
-  lg: { width: 160, height: 195, avatarBox: 'w-36 h-44 sm:w-44 sm:h-52' },
-  xl: { width: 200, height: 245, avatarBox: 'w-48 h-60 sm:w-56 sm:h-68' },
-  '2xl': { width: 260, height: 320, avatarBox: 'w-[136px] h-[166px] sm:w-[200px] sm:h-[244px] md:w-[248px] md:h-[302px]' },
-  hero: { width: 300, height: 365, avatarBox: 'w-[150px] h-[183px] sm:w-[220px] sm:h-[268px] md:w-[268px] md:h-[327px] lg:w-[310px] lg:h-[378px]' },
+  lg: { width: 160, height: 195, avatarBox: 'w-36 h-44 sm:w-44 sm:h-52 short:w-28 short:h-34' },
+  xl: { width: 200, height: 245, avatarBox: 'w-48 h-60 sm:w-56 sm:h-68 short:w-32 short:h-40' },
+  '2xl': { width: 260, height: 320, avatarBox: 'w-[136px] h-[166px] sm:w-[200px] sm:h-[244px] md:w-[248px] md:h-[302px] short:w-[120px] short:h-[146px]' },
+  hero: { width: 300, height: 365, avatarBox: 'w-[130px] h-[158px] sm:w-[180px] sm:h-[219px] md:w-[240px] md:h-[292px] lg:w-[280px] lg:h-[341px] short:w-[115px] short:h-[140px]' },
 };
 
 export const KaptenDirgantaraAvatar: React.FC<KaptenDirgantaraAvatarProps> = ({
@@ -36,15 +36,15 @@ export const KaptenDirgantaraAvatar: React.FC<KaptenDirgantaraAvatarProps> = ({
   const sizeConfig = SIZE_MAP[size];
 
   return (
-    <div className={`flex flex-col md:flex-row items-center gap-4 sm:gap-6 ${className}`}>
+    <div className={`flex items-end justify-center max-h-full ${className}`}>
       {/* ANIMATED ASTRO-COMMANDER SVG CHARACTER */}
-      <div className={`relative shrink-0 ${sizeConfig.avatarBox} flex items-center justify-center select-none`}>
+      <div className={`relative shrink-0 ${sizeConfig.avatarBox} max-h-full max-w-full flex items-center justify-center select-none`}>
         {/* Ambient Cosmic Nebula Glow */}
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-600/30 via-indigo-500/25 to-cyan-400/20 blur-xl animate-pulse" />
 
         <svg
           viewBox="0 0 160 195"
-          className="w-full h-full drop-shadow-xl overflow-visible"
+          className="w-full h-full max-h-full drop-shadow-xl object-contain overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >

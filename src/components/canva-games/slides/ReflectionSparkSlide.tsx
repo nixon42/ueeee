@@ -40,33 +40,33 @@ export const ReflectionSparkSlide: React.FC<ReflectionSparkSlideProps> = ({
       } select-none animate-in fade-in duration-300`}
     >
       {/* ── COCKPIT HUD TOP BAR (UNIFIED SINGLE PLAQUE) ──── */}
-      <div className="relative z-20 px-3 sm:px-5 pt-2 sm:pt-3 pb-1 shrink-0 flex items-center justify-between gap-2.5">
+      <div className="relative z-20 px-2.5 sm:px-5 pt-2 sm:pt-3 pb-1 short:pt-1 short:px-2.5 shrink-0 flex items-center justify-between gap-2.5">
         <div
-          className={`inline-block max-w-[85%] rounded-2xl ${
+          className={`inline-block max-w-[85%] rounded-xl sm:rounded-2xl ${
             isPurple
               ? 'bg-gradient-to-r from-purple-950/95 via-indigo-900/90 to-slate-950/55 border-l-[6px] border-cyan-400'
               : isTeal
               ? 'bg-gradient-to-r from-teal-950/95 via-cyan-900/90 to-slate-950/55 border-l-[6px] border-teal-400'
               : 'bg-gradient-to-r from-emerald-950/95 via-emerald-900/90 to-emerald-900/55 border-l-[6px] border-amber-400'
-          } backdrop-blur-sm pl-3 sm:pl-4 pr-4 sm:pr-6 py-1.5 sm:py-2 shadow-xl`}
+          } backdrop-blur-sm pl-2.5 sm:pl-4 pr-3.5 sm:pr-6 py-1 sm:py-2 short:py-0.5 short:pl-2.5 short:pr-3 shadow-xl`}
         >
           <div className="flex items-center gap-2">
             {!isPurple && (
               <span
-                className={`px-1.5 py-0.5 rounded-md font-black text-[9px] sm:text-[10px] tracking-widest uppercase ${
+                className={`px-1.5 py-0.5 rounded-md font-black text-[8.5px] sm:text-[10px] short:text-[8px] tracking-widest uppercase ${
                   isTeal ? 'bg-teal-400 text-slate-950' : 'bg-amber-400 text-emerald-950'
                 }`}
               >
                 REFLEKSI &amp; HOTS
               </span>
             )}
-            <h2 className="text-base sm:text-xl md:text-2xl font-black text-white leading-tight tracking-tight drop-shadow truncate">
+            <h2 className="text-sm sm:text-xl md:text-2xl short:text-xs sm:short:text-sm font-black text-white leading-tight tracking-tight drop-shadow truncate">
               {slide.title}
             </h2>
           </div>
           {slide.subtitle && (
             <p
-              className={`text-[10.5px] sm:text-xs font-bold leading-snug mt-0.5 truncate hidden sm:block ${
+              className={`text-[10px] sm:text-xs font-bold leading-snug mt-0.5 truncate hidden sm:block short:hidden ${
                 isPurple ? 'text-cyan-300/95' : isTeal ? 'text-teal-300/95' : 'text-amber-300/95'
               }`}
             >

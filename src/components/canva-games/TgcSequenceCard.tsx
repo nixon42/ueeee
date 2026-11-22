@@ -877,7 +877,7 @@ export const TgcSequenceCard: React.FC<TgcSequenceCardProps> = ({
       </div>
 
       {/* ── MAIN FULL-BLEED ARTWORK FRAME ────────────────────── */}
-      <div className="relative flex-1 min-h-[95px] sm:min-h-[125px] w-full overflow-hidden bg-slate-950">
+      <div className="relative flex-1 min-h-[70px] sm:min-h-[125px] short:min-h-[55px] w-full overflow-hidden bg-slate-950">
         <TgcCardArtwork item={item} theme={theme} />
         {/* Card Holographic Sheen Overlay */}
         <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/8 to-white/0 pointer-events-none" />
@@ -885,13 +885,13 @@ export const TgcSequenceCard: React.FC<TgcSequenceCardProps> = ({
 
       {/* ── CARD LORE & SCIENTIFIC EXPLANATION BOX ───────────── */}
       <div
-        className={`relative z-20 px-2.5 sm:px-3 py-2 sm:py-2.5 border-t flex flex-col justify-center ${
+        className={`relative z-20 px-2 sm:px-3 py-1.5 sm:py-2.5 short:py-1 short:px-2 border-t flex flex-col justify-center ${
           isPurple
             ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-purple-950/80 border-cyan-400/20'
             : 'bg-gradient-to-b from-slate-900 via-slate-950 to-emerald-950/80 border-amber-400/20'
         }`}
       >
-        <p className="text-[10.5px] sm:text-[11.5px] text-slate-100 font-medium leading-snug sm:leading-relaxed line-clamp-3">
+        <p className="text-[10px] sm:text-[11.5px] short:text-[8.5px] text-slate-100 font-medium leading-tight sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
           {item.description || 'Tahapan proses ilmiah dalam rangkaian materi.'}
         </p>
       </div>

@@ -440,11 +440,11 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
   const renderNameplate = () => {
     if (isDirgantara) {
       return (
-        <div className="absolute -top-5 sm:-top-6 left-3 sm:left-5 z-20 inline-flex items-center gap-2 sm:gap-2.5 pl-2.5 sm:pl-3 pr-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-purple-800 via-indigo-700 to-violet-700 border-2 border-cyan-300/90 shadow-[0_6px_0_rgba(30,27,75,0.7)] select-none">
-          <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-cyan-400 text-slate-950 flex items-center justify-center shrink-0 border border-cyan-200">
-            <Rocket size={14} className="fill-slate-950 text-slate-950" />
+        <div className="absolute -top-4 sm:-top-5.5 short:-top-3.5 left-2.5 sm:left-5 z-20 inline-flex items-center gap-1.5 sm:gap-2.5 pl-2 sm:pl-3 pr-2.5 sm:pr-4 py-0.5 sm:py-1.5 short:py-0.5 rounded-lg sm:rounded-2xl bg-gradient-to-r from-purple-800 via-indigo-700 to-violet-700 border-2 border-cyan-300/90 shadow-[0_4px_0_rgba(30,27,75,0.7)] select-none">
+          <span className="w-5 h-5 sm:w-7 sm:h-7 short:w-5 short:h-5 rounded-md sm:rounded-lg bg-cyan-400 text-slate-950 flex items-center justify-center shrink-0 border border-cyan-200">
+            <Rocket size={13} className="fill-slate-950 text-slate-950" />
           </span>
-          <span className="font-black text-[12px] sm:text-sm text-white tracking-wide whitespace-nowrap">
+          <span className="font-black text-[11px] sm:text-sm short:text-[10px] text-white tracking-wide whitespace-nowrap">
             {speakerName}
           </span>
         </div>
@@ -453,15 +453,15 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
 
     if (isDrMaya) {
       return (
-        <div className="absolute -top-5 sm:-top-6 left-3 sm:left-5 z-20 inline-flex items-center gap-2 sm:gap-2.5 pl-2.5 sm:pl-3 pr-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-teal-800 via-cyan-700 to-emerald-700 border-2 border-teal-300/90 shadow-[0_6px_0_rgba(15,118,110,0.7)] select-none">
-          <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-teal-400 text-slate-950 flex items-center justify-center shrink-0 border border-teal-200">
+        <div className="absolute -top-4 sm:-top-5.5 short:-top-3.5 left-2.5 sm:left-5 z-20 inline-flex items-center gap-1.5 sm:gap-2.5 pl-2 sm:pl-3 pr-2.5 sm:pr-4 py-0.5 sm:py-1.5 short:py-0.5 rounded-lg sm:rounded-2xl bg-gradient-to-r from-teal-800 via-cyan-700 to-emerald-700 border-2 border-teal-300/90 shadow-[0_4px_0_rgba(15,118,110,0.7)] select-none">
+          <span className="w-5 h-5 sm:w-7 sm:h-7 short:w-5 short:h-5 rounded-md sm:rounded-lg bg-teal-400 text-slate-950 flex items-center justify-center shrink-0 border border-teal-200">
             <span className="text-xs sm:text-sm">🔬</span>
           </span>
-          <span className="font-black text-[12px] sm:text-sm text-white tracking-wide whitespace-nowrap">
+          <span className="font-black text-[11px] sm:text-sm short:text-[10px] text-white tracking-wide whitespace-nowrap">
             {speakerName}
           </span>
           {speakerRole && (
-            <span className="hidden sm:inline text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-teal-200 bg-black/35 px-2 py-0.5 rounded-md border border-teal-400/30 whitespace-nowrap">
+            <span className="hidden sm:inline short:hidden text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider text-teal-200 bg-black/35 px-2 py-0.5 rounded-md border border-teal-400/30 whitespace-nowrap">
               {speakerRole}
             </span>
           )}
@@ -471,11 +471,11 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
 
     if (isKakGalih) {
       return (
-        <div className="absolute -top-5 sm:-top-6 left-3 sm:left-5 z-20 inline-flex items-center gap-2 sm:gap-2.5 pl-2.5 sm:pl-3 pr-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 border-2 border-amber-300/90 shadow-[0_6px_0_rgba(2,44,34,0.55)] select-none">
-          <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-amber-300 text-emerald-950 flex items-center justify-center shrink-0 border border-emerald-900/30">
+        <div className="absolute -top-4 sm:-top-5.5 short:-top-3.5 left-2.5 sm:left-5 z-20 inline-flex items-center gap-1.5 sm:gap-2.5 pl-2 sm:pl-3 pr-2.5 sm:pr-4 py-0.5 sm:py-1.5 short:py-0.5 rounded-lg sm:rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 border-2 border-amber-300/90 shadow-[0_4px_0_rgba(2,44,34,0.55)] select-none">
+          <span className="w-5 h-5 sm:w-7 sm:h-7 short:w-5 short:h-5 rounded-md sm:rounded-lg bg-amber-300 text-emerald-950 flex items-center justify-center shrink-0 border border-emerald-900/30">
             <span className="text-xs sm:text-sm">🧭</span>
           </span>
-          <span className="font-black text-[12px] sm:text-sm text-white tracking-wide whitespace-nowrap">
+          <span className="font-black text-[11px] sm:text-sm short:text-[10px] text-white tracking-wide whitespace-nowrap">
             {speakerName}
           </span>
         </div>
@@ -484,12 +484,12 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
 
     return (
       <div
-        className={`absolute -top-5 sm:-top-6 left-3 sm:left-5 z-20 inline-flex items-center gap-2 sm:gap-2.5 pl-2.5 sm:pl-3 pr-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r ${theme.gradient} border-2 border-white/90 shadow-md select-none text-white`}
+        className={`absolute -top-4 sm:-top-5.5 short:-top-3.5 left-2.5 sm:left-5 z-20 inline-flex items-center gap-1.5 sm:gap-2.5 pl-2 sm:pl-3 pr-2.5 sm:pr-4 py-0.5 sm:py-1.5 short:py-0.5 rounded-lg sm:rounded-2xl bg-gradient-to-r ${theme.gradient} border-2 border-white/90 shadow-md select-none text-white`}
       >
-        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/20 text-white flex items-center justify-center shrink-0">
-          <Compass size={14} />
+        <span className="w-5 h-5 sm:w-7 sm:h-7 short:w-5 short:h-5 rounded-md sm:rounded-lg bg-white/20 text-white flex items-center justify-center shrink-0">
+          <Compass size={13} />
         </span>
-        <span className="font-black text-[12px] sm:text-sm tracking-wide whitespace-nowrap">
+        <span className="font-black text-[11px] sm:text-sm short:text-[10px] tracking-wide whitespace-nowrap">
           {speakerName}
         </span>
       </div>
@@ -542,7 +542,7 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
 
   return (
     <div
-      className={`relative w-full h-full flex flex-col overflow-hidden rounded-3xl border-4 ${frameClass} animate-in fade-in duration-300`}
+      className={`relative w-full h-full flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 ${frameClass} animate-in fade-in duration-300`}
     >
       {/* ── DIEGETIC SCENE BACKDROP ─────────────────────── */}
       {isDirgantara ? (
@@ -554,15 +554,15 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
       )}
 
       {/* ── SCENE TITLE PLAQUE ──────────────────────────── */}
-      <div className="relative z-20 px-3 sm:px-5 pt-3 sm:pt-4 shrink-0">
+      <div className="relative z-20 px-2.5 sm:px-5 pt-2 sm:pt-4 short:pt-1.5 short:px-2.5 shrink-0">
         <div
-          className={`inline-block max-w-[94%] sm:max-w-[78%] rounded-2xl ${plaqueClass} backdrop-blur-sm pl-3 sm:pl-4 pr-4 sm:pr-6 py-2 sm:py-2.5 shadow-xl`}
+          className={`inline-block max-w-[94%] sm:max-w-[78%] rounded-xl sm:rounded-2xl ${plaqueClass} backdrop-blur-sm pl-2.5 sm:pl-4 pr-3.5 sm:pr-6 py-1 sm:py-2.5 short:py-0.5 short:pl-2.5 short:pr-3 shadow-xl`}
         >
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-white leading-tight tracking-tight drop-shadow">
+          <h2 className="text-sm sm:text-xl md:text-2xl short:text-xs sm:short:text-sm font-black text-white leading-tight tracking-tight drop-shadow truncate">
             {slide.title}
           </h2>
           {slide.subtitle && (
-            <p className={`text-[11px] sm:text-sm font-bold ${subtitleClass} leading-snug mt-0.5`}>
+            <p className={`text-[10px] sm:text-xs md:text-sm font-bold ${subtitleClass} leading-snug mt-0.5 truncate hidden sm:block short:hidden`}>
               {slide.subtitle}
             </p>
           )}
@@ -570,12 +570,12 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
       </div>
 
       {/* ── STAGE ───────────────────────────────────────── */}
-      <div className="relative z-20 flex-1 min-h-0 flex items-end gap-0 sm:gap-2 px-2 sm:px-4 pb-2 sm:pb-4">
+      <div className="relative z-20 flex-1 min-h-0 flex items-end gap-1.5 sm:gap-3 px-2 sm:px-4 pb-1.5 sm:pb-4 short:pb-1 short:px-2 overflow-hidden">
         {/* Character anchored to the ground plane */}
-        <div className="relative shrink-0 flex items-end justify-center select-none">
+        <div className="relative shrink-0 flex items-end justify-center select-none h-full max-h-[175px] sm:max-h-[260px] md:max-h-[300px] short:max-h-[155px] aspect-[160/195]">
           {/* Ground shadow beneath character bust */}
           <div
-            className={`absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 w-20 sm:w-28 h-3 sm:h-4 rounded-[100%] ${
+            className={`absolute bottom-0 sm:bottom-1 left-1/2 -translate-x-1/2 w-16 sm:w-24 h-2 sm:h-3 rounded-[100%] ${
               isDirgantara
                 ? 'bg-purple-950/80 blur-[4px]'
                 : isDrMaya
@@ -589,25 +589,25 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
               size="hero"
               mood="speaking"
               showSpeechBubble={false}
-              className="drop-shadow-[0_14px_22px_rgba(46,16,101,0.7)]"
+              className="drop-shadow-[0_14px_22px_rgba(46,16,101,0.7)] h-full w-full object-contain"
             />
           ) : isDrMaya ? (
             <DrMayaAvatar
               size="hero"
               mood="speaking"
               showSpeechBubble={false}
-              className="drop-shadow-[0_14px_22px_rgba(15,118,110,0.7)]"
+              className="drop-shadow-[0_14px_22px_rgba(15,118,110,0.7)] h-full w-full object-contain"
             />
           ) : isKakGalih ? (
             <KakGalihAvatar
               size="hero"
               mood="speaking"
               showSpeechBubble={false}
-              className="drop-shadow-[0_14px_18px_rgba(2,44,34,0.6)]"
+              className="drop-shadow-[0_14px_18px_rgba(2,44,34,0.6)] h-full w-full object-contain"
             />
           ) : (
             <div
-              className={`w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-[28px] bg-gradient-to-br from-amber-400 to-yellow-300 text-amber-950 flex items-center justify-center text-5xl sm:text-6xl md:text-7xl shadow-2xl border-4 border-amber-200/90 ring-4 ring-amber-950/40`}
+              className={`w-20 h-20 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-300 text-amber-950 flex items-center justify-center text-4xl sm:text-6xl shadow-2xl border-4 border-amber-200/90`}
             >
               {activeMentor.avatarEmoji || '🧑‍🏫'}
             </div>
@@ -615,24 +615,24 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
         </div>
 
         {/* Diegetic Dialogue & Quest Band */}
-        <div className="relative flex-1 min-w-0 max-w-2xl sm:max-w-3xl">
+        <div className="relative flex-1 min-w-0 max-w-2xl sm:max-w-3xl flex flex-col justify-end max-h-full overflow-hidden">
           {renderNameplate()}
 
           {/* Pointer triangle aimed at the speaker */}
           <div
-            className={`hidden sm:block absolute -left-[13px] bottom-9 w-0 h-0 border-t-[11px] border-t-transparent border-b-[11px] border-b-transparent border-r-[14px] ${pointerTriangleClass}`}
+            className={`hidden sm:block short:hidden absolute -left-[13px] bottom-7 w-0 h-0 border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent border-r-[13px] ${pointerTriangleClass}`}
           />
 
           <div
             onClick={handleSkipTyping}
             title={isTyping ? 'Klik untuk tampilkan semua teks' : undefined}
-            className={`relative cursor-pointer rounded-2xl sm:rounded-3xl ${dialogueBoxClass} backdrop-blur-md px-3.5 sm:px-5 md:px-6 pt-5 sm:pt-6 pb-3 sm:pb-4 transition-all`}
+            className={`relative cursor-pointer rounded-xl sm:rounded-3xl ${dialogueBoxClass} backdrop-blur-md px-3 sm:px-5 md:px-6 pt-4 sm:pt-6 short:pt-3.5 pb-2 sm:pb-3 short:pb-1.5 transition-all max-h-full overflow-y-auto`}
           >
-            <p className="text-[12.5px] sm:text-sm md:text-[15px] lg:text-base font-semibold leading-snug sm:leading-relaxed tracking-tight min-h-[2.5rem]">
+            <p className="text-[11px] sm:text-sm md:text-[15px] short:text-[11px] font-semibold leading-tight sm:leading-relaxed tracking-tight">
               &ldquo;{currentDialogue}&rdquo;
               {isTyping && (
                 <span
-                  className={`inline-block w-2 sm:w-2.5 h-4 sm:h-4.5 ml-1 ${cursorBlinkClass} animate-pulse align-middle rounded-xs`}
+                  className={`inline-block w-1.5 sm:w-2.5 h-3 sm:h-4.5 ml-1 ${cursorBlinkClass} animate-pulse align-middle rounded-xs`}
                 />
               )}
             </p>
@@ -640,14 +640,14 @@ export const NarrativeHookSlide: React.FC<NarrativeHookSlideProps> = ({
             {/* Quest objective card */}
             {slide.missionObjective && (
               <div
-                className={`mt-2.5 sm:mt-3 rounded-xl sm:rounded-2xl ${questBoxClass} px-2.5 sm:px-3 py-2 flex items-start sm:items-center gap-2 sm:gap-2.5`}
+                className={`mt-1.5 sm:mt-2.5 short:mt-1 rounded-lg sm:rounded-xl ${questBoxClass} px-2 sm:px-3 py-1 sm:py-1.5 short:py-0.5 flex items-start sm:items-center gap-1.5 sm:gap-2.5`}
               >
-                <Target size={16} className={`${questIconClass} shrink-0 mt-0.5 sm:mt-0`} />
+                <Target size={14} className={`${questIconClass} shrink-0 mt-0.5 sm:mt-0`} />
                 <div className="min-w-0">
-                  <div className={`font-black text-[9px] sm:text-[10px] uppercase tracking-[0.18em] ${questTagClass} leading-none`}>
+                  <div className={`font-black text-[8px] sm:text-[9.5px] short:text-[7.5px] uppercase tracking-[0.16em] ${questTagClass} leading-none`}>
                     Target Misi Utama
                   </div>
-                  <div className="font-bold text-[11px] sm:text-[13px] leading-snug mt-0.5">
+                  <div className="font-bold text-[10px] sm:text-[12.5px] short:text-[9.5px] leading-snug mt-0.5 truncate sm:whitespace-normal">
                     {slide.missionObjective}
                   </div>
                 </div>

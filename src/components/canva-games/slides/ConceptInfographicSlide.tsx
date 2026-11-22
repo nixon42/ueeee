@@ -213,24 +213,24 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
       } animate-in fade-in duration-300 select-none`}
     >
       {/* ── COCKPIT HUD TOP BAR ───────────────────────────── */}
-      <div className="relative z-20 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pb-1 shrink-0 flex items-center justify-between gap-2.5">
+      <div className="relative z-20 px-2.5 sm:px-5 pt-2 sm:pt-3.5 pb-1 short:pt-1 short:px-2.5 shrink-0 flex items-center justify-between gap-2.5">
         <div
-          className={`inline-block max-w-[75%] sm:max-w-[80%] rounded-2xl ${
+          className={`inline-block max-w-[75%] sm:max-w-[80%] rounded-xl sm:rounded-2xl ${
             isPurple
               ? 'bg-gradient-to-r from-purple-950/95 via-indigo-900/90 to-slate-950/55 border-l-[6px] border-cyan-400'
               : isTeal
               ? 'bg-gradient-to-r from-teal-950/95 via-cyan-950/90 to-slate-950/55 border-l-[6px] border-teal-400'
               : 'bg-gradient-to-r from-emerald-950/95 via-emerald-900/90 to-emerald-900/55 border-l-[6px] border-amber-400'
-          } backdrop-blur-sm pl-3 sm:pl-4 pr-4 sm:pr-6 py-1.5 sm:py-2 shadow-xl`}
+          } backdrop-blur-sm pl-2.5 sm:pl-4 pr-3.5 sm:pr-6 py-1 sm:py-2 short:py-0.5 short:pl-2.5 short:pr-3 shadow-xl`}
         >
           <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-xl md:text-2xl font-black text-white leading-tight tracking-tight drop-shadow truncate">
+            <h2 className="text-sm sm:text-xl md:text-2xl short:text-xs sm:short:text-sm font-black text-white leading-tight tracking-tight drop-shadow truncate">
               {slide.title}
             </h2>
           </div>
           {slide.subtitle && (
             <p
-              className={`text-[10.5px] sm:text-xs font-bold leading-snug mt-0.5 truncate hidden sm:block ${
+              className={`text-[10px] sm:text-xs font-bold leading-snug mt-0.5 truncate hidden sm:block short:hidden ${
                 isPurple ? 'text-cyan-300/95' : isTeal ? 'text-teal-300/95' : 'text-amber-300/95'
               }`}
             >
@@ -373,27 +373,27 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
         </div>
 
         {/* ── RIGHT: TCG CARD & ARCADEDOCK CONSOLE ─────────── */}
-        <div className="w-full md:w-[360px] lg:w-[410px] shrink-0 min-h-0 flex flex-col gap-2 justify-between overflow-hidden">
+        <div className="w-full md:w-[340px] lg:w-[400px] shrink-0 min-h-0 flex flex-col gap-1.5 sm:gap-2 justify-between overflow-hidden">
           {/* Active Phase TCG Card */}
           {activeCard && (
             <div
-              className={`flex-1 min-h-0 rounded-2xl sm:rounded-3xl ${
+              className={`flex-1 min-h-0 rounded-xl sm:rounded-3xl ${
                 isPurple
                   ? 'bg-gradient-to-br from-purple-950/95 via-indigo-950/95 to-slate-950/95'
                   : isTeal
                   ? 'bg-gradient-to-br from-teal-950/95 via-cyan-950/95 to-slate-950/95'
                   : 'bg-gradient-to-br from-emerald-900/95 via-emerald-950/95 to-slate-950/95'
-              } border-2 ${activeTheme.glow} p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden backdrop-blur-md transition-all duration-200`}
+              } border-2 ${activeTheme.glow} p-2.5 sm:p-4 short:p-2 flex flex-col justify-between overflow-hidden backdrop-blur-md transition-all duration-200`}
             >
               <div>
                 {/* Header: Phase badge & Progress dots */}
                 <div
-                  className={`flex items-center justify-between gap-2 pb-2 border-b ${
+                  className={`flex items-center justify-between gap-2 pb-1 sm:pb-2 border-b ${
                     isTeal ? 'border-teal-800/40' : 'border-emerald-800/40'
                   }`}
                 >
                   <span
-                    className={`px-2.5 py-0.5 rounded-md font-black text-[10px] sm:text-[11px] uppercase tracking-wider ${activeTheme.badge}`}
+                    className={`px-2 py-0.5 rounded-md font-black text-[9.5px] sm:text-[11px] short:text-[9px] uppercase tracking-wider ${activeTheme.badge}`}
                   >
                     {activeCard.levelBadge || `Tahap ${selectedIdx + 1}`}
                   </span>
@@ -401,9 +401,9 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
                     {cards.map((_, i) => (
                       <span
                         key={`dot-${i}`}
-                        className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                        className={`w-2 h-2 short:w-1.5 short:h-1.5 rounded-full transition-all duration-200 ${
                           selectedIdx === i
-                            ? 'bg-amber-400 w-4 ring-2 ring-amber-300/80'
+                            ? 'bg-amber-400 w-4 short:w-3 ring-2 ring-amber-300/80'
                             : 'bg-slate-950/90 border border-slate-600/50'
                         }`}
                       />
@@ -412,34 +412,34 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
                 </div>
 
                 {/* Title & Emoji */}
-                <div className="flex items-center gap-2.5 mt-2 sm:mt-2.5">
-                  <span className="text-3xl sm:text-4xl filter drop-shadow select-none shrink-0">
+                <div className="flex items-center gap-2 mt-1.5 sm:mt-2.5 short:mt-1">
+                  <span className="text-2xl sm:text-4xl short:text-xl filter drop-shadow select-none shrink-0">
                     {activeCard.iconEmoji || (isTeal ? '⚗️' : '💧')}
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-white leading-tight">
+                  <h3 className="text-sm sm:text-lg short:text-xs font-black text-white leading-tight">
                     {activeCard.title}
                   </h3>
                 </div>
 
                 {/* Narrative Description */}
-                <p className="text-[12px] sm:text-[13.5px] font-medium leading-relaxed text-slate-100 mt-2 tracking-tight">
+                <p className="text-[11px] sm:text-[13.5px] short:text-[10px] font-medium leading-snug text-slate-100 mt-1 sm:mt-2 tracking-tight line-clamp-3 sm:line-clamp-none">
                   {activeCard.description}
                 </p>
               </div>
 
               {/* Scientific Mechanism Callout Inset */}
               <div
-                className={`mt-2 rounded-xl border p-2 sm:p-2.5 flex items-start gap-2 ${
+                className={`mt-1.5 sm:mt-2 rounded-lg sm:rounded-xl border p-1.5 sm:p-2.5 short:p-1 flex items-start gap-1.5 ${
                   isTeal
                     ? 'bg-teal-400/10 border-teal-300/40 text-teal-100'
                     : 'bg-amber-400/10 border-amber-300/40 text-amber-100'
                 }`}
               >
                 <Sparkles
-                  size={16}
+                  size={14}
                   className={`shrink-0 mt-0.5 ${isTeal ? 'text-teal-300' : 'text-amber-300'}`}
                 />
-                <p className="text-[10.5px] sm:text-[11.5px] font-semibold leading-snug">
+                <p className="text-[9.5px] sm:text-[11.5px] short:text-[9px] font-semibold leading-tight">
                   {getMechanismCallout(selectedIdx)}
                 </p>
               </div>
@@ -447,7 +447,7 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
           )}
 
           {/* Chunky Arcade Selector Dock */}
-          <div className="shrink-0 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-1.5 sm:gap-2">
+          <div className="shrink-0 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-1 sm:gap-2">
             {cards.map((card, idx) => {
               const isSelected = selectedIdx === idx;
               const theme =
@@ -461,7 +461,7 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
                     setIsPlaying(false);
                     setSelectedIdx(idx);
                   }}
-                  className={`min-h-[48px] sm:min-h-[52px] px-2.5 py-1.5 rounded-xl sm:rounded-2xl text-xs sm:text-[13px] font-black transition-all duration-150 cursor-pointer border-2 flex items-center gap-2 active:scale-95 shadow-md ${
+                  className={`min-h-[40px] sm:min-h-[52px] short:min-h-[35px] px-2 py-1 short:py-0.5 rounded-lg sm:rounded-2xl text-xs sm:text-[13px] short:text-[11px] font-black transition-all duration-150 cursor-pointer border-2 flex items-center gap-1.5 sm:gap-2 active:scale-95 shadow-md ${
                     isSelected
                       ? `${theme.solid} shadow-[0_4px_0_rgba(0,0,0,0.4)] ring-2 ${theme.ring} -translate-y-0.5`
                       : isTeal
@@ -469,11 +469,11 @@ export const ConceptInfographicSlide: React.FC<ConceptInfographicSlideProps> = (
                       : 'bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-100 border-emerald-800/60 shadow-[0_3px_0_rgba(0,0,0,0.3)]'
                   }`}
                 >
-                  <span className="text-xl select-none shrink-0">
+                  <span className="text-base sm:text-xl short:text-base select-none shrink-0">
                     {card.iconEmoji || (isTeal ? '⚗️' : '💧')}
                   </span>
                   <div className="min-w-0 text-left leading-tight">
-                    <div className="text-[9px] uppercase tracking-wider opacity-80">
+                    <div className="text-[8.5px] sm:text-[9px] short:text-[8px] uppercase tracking-wider opacity-80">
                       {card.levelBadge || `Tahap ${idx + 1}`}
                     </div>
                     <div className="truncate font-black">{card.title.split('&')[0].trim()}</div>

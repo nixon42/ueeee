@@ -269,7 +269,7 @@ export const InteractiveFlashcards: React.FC<InteractiveFlashcardsProps> = ({
       <div className="w-full max-w-lg my-auto" style={{ perspective: '1200px' }}>
         {!isFinished && currentCard ? (
           <div
-            className="relative w-full h-72 sm:h-84 transition-transform duration-500 ease-out cursor-pointer select-none"
+            className="relative w-full h-64 sm:h-80 short:h-48 transition-transform duration-500 ease-out cursor-pointer select-none"
             style={{
               transformStyle: 'preserve-3d',
               transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
@@ -278,14 +278,14 @@ export const InteractiveFlashcards: React.FC<InteractiveFlashcardsProps> = ({
           >
             {/* SISI DEPAN (FRONT FACE) */}
             <div
-              className={`absolute inset-0 w-full h-full p-4 sm:p-6 rounded-3xl bg-gradient-to-br ${themeStyle.frontBg} border-3 sm:border-4 ${themeStyle.frontBorder} border-b-6 sm:border-b-8 shadow-xl flex flex-col justify-between backdrop-blur-xs`}
+              className={`absolute inset-0 w-full h-full p-3.5 sm:p-6 short:p-2.5 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${themeStyle.frontBg} border-3 sm:border-4 ${themeStyle.frontBorder} border-b-6 sm:border-b-8 shadow-xl flex flex-col justify-between backdrop-blur-xs`}
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
               }}
             >
               <div className="flex items-center justify-between">
-                <span className={`text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-xl border-2 shadow-2xs ${themeStyle.frontCategory}`}>
+                <span className={`text-[9.5px] sm:text-[11px] short:text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl border-2 shadow-2xs ${themeStyle.frontCategory}`}>
                   {currentCard.category || 'Tantangan Konsep'}
                 </span>
                 <span className="text-xs font-black text-slate-400">
@@ -293,36 +293,36 @@ export const InteractiveFlashcards: React.FC<InteractiveFlashcardsProps> = ({
                 </span>
               </div>
 
-              <div className="flex flex-col items-center text-center my-auto space-y-2">
+              <div className="flex flex-col items-center text-center my-auto space-y-1.5 sm:space-y-2">
                 {(currentCard.frontEmoji || currentCard.iconEmoji) && (
-                  <span className="text-4xl sm:text-5xl drop-shadow-sm select-none">
+                  <span className="text-2xl sm:text-5xl short:text-2xl drop-shadow-sm select-none">
                     {currentCard.frontEmoji || currentCard.iconEmoji}
                   </span>
                 )}
-                <h3 className="text-sm sm:text-lg font-black text-slate-900 leading-snug">
+                <h3 className="text-xs sm:text-lg short:text-xs font-black text-slate-900 leading-snug">
                   {currentCard.frontPrompt}
                 </h3>
                 {renderLitmusSimulation(currentCard, false)}
                 {currentCard.frontHint && (
-                  <p className="text-[11px] sm:text-xs text-slate-500 font-semibold italic">
+                  <p className="text-[10px] sm:text-xs short:text-[9.5px] text-slate-500 font-semibold italic">
                     💡 Petunjuk: {currentCard.frontHint}
                   </p>
                 )}
               </div>
 
-              <div className="pt-2.5 border-t border-slate-200/60 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-semibold">
+              <div className="pt-2 sm:pt-2.5 border-t border-slate-200/60 flex items-center justify-between text-[10px] sm:text-xs text-slate-500 font-semibold">
                 <span className="flex items-center gap-1">
-                  <HelpCircle size={14} /> Pikirkan jawabanmu
+                  <HelpCircle size={13} /> Pikirkan jawabanmu
                 </span>
                 <span className={`font-black ${themeStyle.frontFlipText} flex items-center gap-1`}>
-                  <RotateCw size={14} /> Klik untuk Balik Kartu
+                  <RotateCw size={13} /> Klik untuk Balik Kartu
                 </span>
               </div>
             </div>
 
             {/* SISI BELAKANG (BACK FACE) */}
             <div
-              className={`absolute inset-0 w-full h-full p-4 sm:p-6 rounded-3xl bg-gradient-to-br ${themeStyle.backBg} border-3 sm:border-4 ${themeStyle.backBorder} border-b-6 sm:border-b-8 shadow-xl flex flex-col justify-between backdrop-blur-xs`}
+              className={`absolute inset-0 w-full h-full p-3.5 sm:p-6 short:p-2.5 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${themeStyle.backBg} border-3 sm:border-4 ${themeStyle.backBorder} border-b-6 sm:border-b-8 shadow-xl flex flex-col justify-between backdrop-blur-xs`}
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
@@ -330,7 +330,7 @@ export const InteractiveFlashcards: React.FC<InteractiveFlashcardsProps> = ({
               }}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-xl border-2 border-emerald-300 flex items-center gap-1 shadow-2xs">
+                <span className="text-[9.5px] sm:text-[11px] short:text-[8.5px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl border-2 border-emerald-300 flex items-center gap-1 shadow-2xs">
                   <CheckCircle2 size={13} /> Kunci Konsep & Faktual
                 </span>
                 <button
@@ -339,36 +339,36 @@ export const InteractiveFlashcards: React.FC<InteractiveFlashcardsProps> = ({
                     e.stopPropagation();
                     handleFlip();
                   }}
-                  className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 cursor-pointer"
+                  className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 cursor-pointer"
                   title="Balik ke pertanyaan"
                 >
-                  <RotateCw size={14} />
+                  <RotateCw size={13} />
                 </button>
               </div>
 
-              <div className="my-auto space-y-2 text-left">
+              <div className="my-auto space-y-1 sm:space-y-2 text-left">
                 {currentCard.backTitle && (
-                  <h4 className="font-black text-[11px] sm:text-xs text-emerald-950 uppercase tracking-wider">
+                  <h4 className="font-black text-[10px] sm:text-xs short:text-[9.5px] text-emerald-950 uppercase tracking-wider">
                     {currentCard.backTitle}
                   </h4>
                 )}
-                <p className="text-xs sm:text-sm md:text-base font-black text-slate-900 leading-snug">
+                <p className="text-xs sm:text-sm md:text-base short:text-xs font-black text-slate-900 leading-snug">
                   {currentCard.backAnswer}
                 </p>
                 {renderLitmusSimulation(currentCard, true)}
                 {currentCard.backExplanation && (
-                  <p className="text-[11px] sm:text-xs text-slate-700 leading-relaxed font-semibold bg-white/80 p-2 sm:p-2.5 rounded-xl border border-emerald-100">
+                  <p className="text-[10px] sm:text-xs short:text-[9.5px] text-slate-700 leading-tight sm:leading-relaxed font-semibold bg-white/80 p-1.5 sm:p-2.5 rounded-xl border border-emerald-100 line-clamp-2 sm:line-clamp-none">
                     {currentCard.backExplanation}
                   </p>
                 )}
                 {currentCard.backCurriculumFact && (
-                  <p className="text-[10px] sm:text-[11px] text-teal-800 font-bold italic bg-teal-50/60 p-1.5 sm:p-2 rounded-lg border border-teal-200/50">
+                  <p className="text-[9.5px] sm:text-[11px] short:text-[9px] text-teal-800 font-bold italic bg-teal-50/60 p-1 sm:p-2 rounded-lg border border-teal-200/50">
                     📌 {currentCard.backCurriculumFact}
                   </p>
                 )}
               </div>
 
-              <div className="pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] text-slate-500 font-bold">
+              <div className="pt-1.5 sm:pt-2 border-t border-emerald-100 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-500 font-bold">
                 <span>Evaluasi penguasaanmu di bawah ini:</span>
               </div>
             </div>

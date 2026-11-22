@@ -6,6 +6,10 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        'short': { 'raw': '(max-height: 540px)' },
+        'tall': { 'raw': '(min-height: 541px)' },
+      },
       colors: {
         canva: {
           purple: '#7d2ae8',

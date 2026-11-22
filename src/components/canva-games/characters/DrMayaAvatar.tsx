@@ -15,10 +15,10 @@ export interface DrMayaAvatarProps {
 const SIZE_MAP = {
   sm: { width: 72, height: 90, avatarBox: 'w-16 h-20' },
   md: { width: 110, height: 135, avatarBox: 'w-24 h-32' },
-  lg: { width: 160, height: 195, avatarBox: 'w-36 h-44 sm:w-44 sm:h-52' },
-  xl: { width: 200, height: 245, avatarBox: 'w-48 h-60 sm:w-56 sm:h-68' },
-  '2xl': { width: 260, height: 320, avatarBox: 'w-40 h-48 sm:w-52 sm:h-64 md:w-64 md:h-80 lg:w-72 lg:h-88' },
-  hero: { width: 300, height: 365, avatarBox: 'w-40 h-48 sm:w-52 sm:h-64 md:w-64 md:h-80 lg:w-76 lg:h-92' },
+  lg: { width: 160, height: 195, avatarBox: 'w-36 h-44 sm:w-44 sm:h-52 short:w-28 short:h-34' },
+  xl: { width: 200, height: 245, avatarBox: 'w-48 h-60 sm:w-56 sm:h-68 short:w-32 short:h-40' },
+  '2xl': { width: 260, height: 320, avatarBox: 'w-40 h-48 sm:w-52 sm:h-64 md:w-64 md:h-80 lg:w-72 lg:h-88 short:w-[120px] short:h-[146px]' },
+  hero: { width: 300, height: 365, avatarBox: 'w-40 h-48 sm:w-48 sm:h-60 md:w-56 md:h-70 lg:w-72 lg:h-88 short:w-[115px] short:h-[140px]' },
 };
 
 export const DrMayaAvatar: React.FC<DrMayaAvatarProps> = ({
@@ -30,15 +30,15 @@ export const DrMayaAvatar: React.FC<DrMayaAvatarProps> = ({
   const sizeConfig = SIZE_MAP[size];
 
   return (
-    <div className={`flex flex-col md:flex-row items-center gap-4 sm:gap-6 ${className}`}>
+    <div className={`flex items-end justify-center max-h-full ${className}`}>
       {/* ANIMATED DR. MAYA SVG CHARACTER */}
-      <div className={`relative shrink-0 ${sizeConfig.avatarBox} flex items-center justify-center select-none`}>
+      <div className={`relative shrink-0 ${sizeConfig.avatarBox} max-h-full max-w-full flex items-center justify-center select-none`}>
         {/* Ambient Halo Glow */}
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-teal-400/25 via-cyan-300/20 to-emerald-400/25 blur-xl animate-pulse" />
 
         <svg
           viewBox="0 0 160 195"
-          className="w-full h-full drop-shadow-xl overflow-visible"
+          className="w-full h-full max-h-full drop-shadow-xl object-contain overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >

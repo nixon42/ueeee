@@ -267,27 +267,27 @@ export const CanvaSequenceGame: React.FC<CanvaSequenceGameProps> = ({
       } select-none animate-in fade-in duration-300 ${className}`}
     >
       {/* ── COCKPIT HUD TOP BAR ───────────────────────────── */}
-      <div className="relative z-20 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pb-1 shrink-0 flex items-center justify-between gap-2.5">
+      <div className="relative z-20 px-2.5 sm:px-5 pt-2 sm:pt-3.5 pb-1 short:pt-1 short:px-2.5 shrink-0 flex items-center justify-between gap-2.5">
         <div
-          className={`inline-block max-w-[75%] sm:max-w-[80%] rounded-2xl ${
+          className={`inline-block max-w-[75%] sm:max-w-[80%] rounded-xl sm:rounded-2xl ${
             isPurple
               ? 'bg-gradient-to-r from-purple-950/95 via-indigo-900/90 to-slate-950/55 border-l-[6px] border-cyan-400'
               : 'bg-gradient-to-r from-emerald-950/95 via-emerald-900/90 to-emerald-900/55 border-l-[6px] border-amber-400'
-          } backdrop-blur-sm pl-3 sm:pl-4 pr-4 sm:pr-6 py-1.5 sm:py-2 shadow-xl`}
+          } backdrop-blur-sm pl-2.5 sm:pl-4 pr-3.5 sm:pr-6 py-1 sm:py-2 short:py-0.5 short:pl-2.5 short:pr-3 shadow-xl`}
         >
           <div className="flex items-center gap-2">
             {!isPurple && !isWaterCycle && chapterBadge && (
-              <span className="px-1.5 py-0.5 rounded-md font-black text-[9px] sm:text-[10px] tracking-widest uppercase bg-amber-400 text-emerald-950">
+              <span className="px-1.5 py-0.5 rounded-md font-black text-[8.5px] sm:text-[10px] short:text-[8px] tracking-widest uppercase bg-amber-400 text-emerald-950">
                 {chapterBadge}
               </span>
             )}
-            <h2 className="text-base sm:text-xl md:text-2xl font-black text-white leading-tight tracking-tight drop-shadow truncate">
+            <h2 className="text-sm sm:text-xl md:text-2xl short:text-xs sm:short:text-sm font-black text-white leading-tight tracking-tight drop-shadow truncate">
               {title}
             </h2>
           </div>
           {displayInstructions && (
             <p
-              className={`text-[10.5px] sm:text-xs font-bold leading-snug mt-0.5 truncate hidden sm:block ${
+              className={`text-[10px] sm:text-xs font-bold leading-snug mt-0.5 truncate hidden sm:block short:hidden ${
                 isPurple ? 'text-cyan-300/95' : 'text-amber-300/95'
               }`}
             >
@@ -464,21 +464,21 @@ export const CanvaSequenceGame: React.FC<CanvaSequenceGameProps> = ({
       </div>
 
       {/* ── ACTION CONTROLS & HUD DOCK (MIN 48PX FAT BUTTONS) ─── */}
-      <div className="relative z-20 px-3 sm:px-5 py-2 shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-800/40">
+      <div className="relative z-20 px-2.5 sm:px-5 py-1.5 sm:py-2 short:py-1 shrink-0 flex flex-wrap items-center justify-between gap-1.5 border-t border-emerald-800/40">
         {/* Left: Optional brief status prompt or hint */}
-        <div className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-amber-200/80">
+        <div className="hidden sm:flex short:hidden items-center gap-1.5 text-xs font-bold text-amber-200/80">
           <span>💡 <em>Tips: Geser atau ketuk dua kartu untuk menukar urutan.</em></span>
         </div>
 
         {/* Center / Right: Arcade Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-3 ml-auto w-full sm:w-auto justify-end">
+        <div className="flex items-center gap-1.5 sm:gap-3 ml-auto w-full sm:w-auto justify-end">
           {/* Tombol Shuffle */}
           <button
             type="button"
             onClick={handleShuffle}
-            className="min-h-[46px] sm:min-h-[48px] px-4 sm:px-5 rounded-xl sm:rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-amber-200 border-2 border-amber-400/40 shadow-[0_3px_0_rgba(0,0,0,0.4)] active:scale-95 active:translate-y-0.5 font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+            className="min-h-[38px] sm:min-h-[48px] short:min-h-[34px] px-3 sm:px-5 short:px-2.5 rounded-lg sm:rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-amber-200 border-2 border-amber-400/40 shadow-[0_3px_0_rgba(0,0,0,0.4)] active:scale-95 active:translate-y-0.5 font-black text-xs sm:text-sm short:text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
           >
-            <RotateCcw size={15} />
+            <RotateCcw size={14} />
             <span>Acak Ulang</span>
           </button>
 
@@ -486,13 +486,13 @@ export const CanvaSequenceGame: React.FC<CanvaSequenceGameProps> = ({
           <button
             type="button"
             onClick={handleCheckOrder}
-            className={`min-h-[46px] sm:min-h-[48px] px-5 sm:px-6 rounded-xl sm:rounded-2xl ${
+            className={`min-h-[38px] sm:min-h-[48px] short:min-h-[34px] px-3.5 sm:px-6 short:px-3 rounded-lg sm:rounded-2xl ${
               isPurple
                 ? 'bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 text-slate-950 border-2 border-cyan-200 shadow-[0_4px_0_#0891b2] hover:shadow-[0_4px_16px_rgba(6,182,212,0.6)]'
                 : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 border-2 border-amber-300 shadow-[0_4px_0_#b45309] hover:shadow-[0_4px_16px_rgba(251,191,36,0.6)]'
-            } active:scale-95 active:translate-y-0.5 font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all`}
+            } active:scale-95 active:translate-y-0.5 font-black text-xs sm:text-sm short:text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all`}
           >
-            <CheckCircle2 size={16} />
+            <CheckCircle2 size={15} />
             <span>Periksa Urutan</span>
           </button>
 

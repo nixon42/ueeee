@@ -274,7 +274,7 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
       onToggleSound={() => setSoundOn(sound.toggleSound())}
       onReset={handleResetDeck}
       resetTooltip="Mulai Ulang dari Slide 1"
-      contentClassName="flex-1 min-h-0 p-2 sm:p-4 flex flex-col justify-between overflow-hidden relative"
+      contentClassName="flex-1 min-h-0 p-2 sm:p-4 short:p-1 flex flex-col justify-between overflow-hidden relative"
     >
       {/* ARENA SLIDE PRESENTASI DINAMIS: SINGLE UNIFIED CANVAS WITH SPECIALIZED ART (STRICT NO-SCROLL NO-OVERFLOW) */}
       <div
@@ -284,8 +284,8 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
             : isLabGame
             ? 'bg-gradient-to-b from-teal-50/70 via-slate-50/60 to-emerald-50/50 border-slate-200/90 shadow-md'
             : 'bg-gradient-to-b from-sky-50/50 via-emerald-50/30 to-slate-50/60 border-slate-200/90 shadow-md'
-        } rounded-2xl sm:rounded-3xl border flex flex-col overflow-hidden relative ${
-          isSceneSlide ? 'p-1.5 sm:p-2' : 'p-3 sm:p-4 md:p-6'
+        } rounded-2xl sm:rounded-3xl short:rounded-xl border flex flex-col overflow-hidden relative ${
+          isSceneSlide ? 'p-1.5 sm:p-2 short:p-1' : 'p-3 sm:p-4 md:p-6 short:p-1.5'
         }`}
       >
         {isSpaceDeck ? (
@@ -301,20 +301,20 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
       </div>
 
       {/* FOOTER BAR NAVIGASI SLIDE PRESENTASI */}
-      <div className="w-full flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-200/80 px-2 shrink-0">
+      <div className="w-full flex items-center justify-between pt-2 sm:pt-4 short:pt-1 short:pb-0.5 border-t border-slate-200/80 px-1 sm:px-2 shrink-0">
         {/* Tombol Slide Sebelumnya */}
         <button
           type="button"
           onClick={handlePrevSlide}
           disabled={currentSlide === 1}
-          className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition"
+          className="py-1.5 px-3 sm:py-2.5 sm:px-4 short:py-1 short:px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm short:text-xs flex items-center gap-1.5 shadow-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition"
         >
-          <ChevronLeft size={16} />
+          <ChevronLeft size={15} />
           <span>Slide Sebelumnya</span>
         </button>
 
         {/* Indikator Titik Progress Slide Dinamis (Bervariasi per deck: 5 - 8+ slides) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 max-w-[50%] overflow-x-auto py-1">
+        <div className="flex items-center gap-1.5 sm:gap-2 short:gap-1 max-w-[50%] overflow-x-auto py-1">
           {deck.slides.map((s, idx) => {
             const slideNum = idx + 1;
             const isActive = currentSlide === slideNum;
@@ -323,8 +323,8 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
                 type="button"
                 key={s.id || `slide-dot-${slideNum}`}
                 onClick={() => goToSlide(slideNum)}
-                className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                  isActive ? `w-8 ${themeTokens.activeDot}` : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                className={`h-2.5 short:h-1.5 rounded-full transition-all cursor-pointer ${
+                  isActive ? `short:w-5 w-8 ${themeTokens.activeDot}` : 'short:w-1.5 w-2.5 bg-slate-300 hover:bg-slate-400'
                 }`}
                 title={`Buka Slide ${slideNum}: ${s.title}`}
               />
@@ -336,10 +336,10 @@ export const StoryPresentationDeckEngine: React.FC<StoryPresentationDeckEnginePr
         <button
           type="button"
           onClick={handleNextSlide}
-          className={`py-2.5 px-5 rounded-xl ${themeTokens.btnPrimary} font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md hover:shadow-lg cursor-pointer transition`}
+          className={`py-1.5 px-3.5 sm:py-2.5 sm:px-5 short:py-1 short:px-3 rounded-xl ${themeTokens.btnPrimary} font-extrabold text-xs sm:text-sm short:text-xs flex items-center gap-1.5 shadow-md hover:shadow-lg cursor-pointer transition`}
         >
           <span>{currentSlide === totalSlides ? 'Tutup Misi & Rayakan' : 'Slide Berikutnya'}</span>
-          <ChevronRight size={16} />
+          <ChevronRight size={15} />
         </button>
       </div>
 
